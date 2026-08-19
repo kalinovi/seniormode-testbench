@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Senior Mode · Testbench</title>
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+<aside class="panel" id="panel">
+  <h1>Testbench</h1>
+  <p class="panel-note">Referenz-Interface A · IST-Zustand</p>
+
+  <div class="pfield">
+    <label for="pid">Teilnehmer-Kennung</label>
+    <input id="pid" value="P1" autocomplete="off" />
+  </div>
+
+  <div class="pfield">
+    <label for="task">Zu testende Aufgabe</label>
+    <select id="task">
+      <option value="ueberweisung">Überweisung</option>
+      <option value="kartensperrung">Kartensperrung</option>
+      <option value="kontouebersicht">Kontoübersicht</option>
+    </select>
+  </div>
+
+  <div class="prow">
+    <button id="btn-start" class="p-primary">Aufgabe starten</button>
+    <button id="btn-reset" class="p-ghost">Verwerfen</button>
+  </div>
+
+  <button id="btn-finish" class="p-finish" hidden>Aufgabe beenden</button>
+  <button id="btn-test" class="p-test">Testmodus starten</button>
+  <p class="hint-small">Blendet dieses Panel aus. Zum Beenden die linke obere
+  Ecke des Bildschirms zwei Sekunden gedrückt halten.</p>
+
+  <div class="live" id="live" hidden>
+    <div class="live-row"><span>Laufzeit</span><b id="m-time">0:00</b></div>
+    <div class="live-row"><span>Bedienhandlungen</span><b id="m-taps">0</b></div>
+    <div class="live-row"><span>Bildschirme</span><b id="m-screens">0</b></div>
+    <div class="live-row"><span>Rücksprünge</span><b id="m-back">0</b></div>
+    <div class="live-row"><span>Korrekturen</span><b id="m-corr">0</b></div>
+    <div class="live-row warn"><span>Sackgassen</span><b id="m-dead">0</b></div>
+  </div>
+
+  <div class="prow export">
+    <button id="btn-ev" class="p-ghost">Ereignisse CSV</button>
+    <button id="btn-me" class="p-ghost">Kennzahlen CSV</button>
+    <button id="btn-js" class="p-ghost">JSON</button>
+  </div>
+
+  <details class="feed">
+    <summary>Ereignisprotokoll</summary>
+    <ol id="feed"></ol>
+  </details>
+
+  <p class="privacy">Daten bleiben lokal im Browser. Keine Übertragung.</p>
+</aside>
+
+<main class="stage" id="stage">
+  <div class="escape" id="escape" aria-hidden="true"></div>
+  <p class="task" id="task-text">Sitzung noch nicht gestartet.</p>
+  <div class="device">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="screen" id="screen"></div>
+  </div>
+  <p class="done" id="done-note" hidden>Aufgabe abgeschlossen. Kennzahlen exportieren.</p>
+</main>
+
+<script src="js/logger.js"></script>
+<script src="js/icons.js"></script>
+<script src="data/referenz-a.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

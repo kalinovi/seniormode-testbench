@@ -1,0 +1,112 @@
+/* Sitzungssteuerung: verbindet Panel, Logger und Engine. */
+(() => {
+  const $ = id => document.getElementById(id);
+  let timer = null;
+
+  $('btn-start').onclick = () => {
+    const id = $('pid').value.trim() || 'P?';
+    const task = $('task').value;
+    Logger.clear();
+    Logger.start(id, 'IST');
+    Logger.startTask(task);
+    Engine.load(REFERENZ_A[task]);
+    $('live').hidden = false;
+    $('done-note').hidden = true;
+    $('feed').innerHTML = '';
+    clearInterval(timer);
+    timer = setInterval(tick, 500);
+  };
+
+  $('btn-reset').onclick = () => {
+    if (!confirm('Aufzeichnung dieser Sitzung löschen?')) return;
+    Logger.clear(); clearInterval(timer);
+    $('live').hidden = true; $('feed').innerHTML = '';
+    $('screen').innerHTML = ''; $('done-note').hidden = true;
+    $('task-text').textContent = 'Sitzung noch nicht gestartet.';
+  };
+
+  $('btn-ev').onclick = () => Logger.exportEvents();
+  $('btn-me').onclick = () => Logger.exportMetrics();
+  $('btn-js').onclick = () => Logger.exportJSON();
+
+  function tick() {
+    const m = Logger.metrics()[0];
+    if (!m) return;
+    const rows = Logger.rows();
+    const last = rows[rows.length - 1];
+    const ms = last && last.msTask !== '' ? last.msTask : 0;
+    $('m-time').textContent = fmt(ms);
+    $('m-taps').textContent = m.taps;
+    $('m-screens').textContent = m.screens;
+    $('m-back').textContent = m.backNavigations;
+    $('m-corr').textContent = m.fieldCorrections;
+    $('m-dead').textContent = m.deadEnds;
+  }
+  const fmt = ms => {
+    const s = Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+
+  window.addEventListener('sm-log', e => {
+    const r = e.detail;
+    const li = document.createElement('li');
+    li.textContent = `${fmt(r.msTask || 0)} · ${r.type}${r.target ? ' · ' + r.target : ''}`;
+    if (r.type === 'dead_end') li.className = 'warn';
+    $('feed').prepend(li);
+    tick();
+  });
+})();
+
+/* ---------- Testmodus ----------
+   Blendet das Cockpit aus, damit die Testperson nur den Prototyp sieht.
+   Rückkehr über zwei Sekunden Halten in der linken oberen Ecke. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = $('escape');
+  let t = null;
+
+  const enter = () => {
+    document.body.classList.add('testmode');
+    Logger.record('testmode', { detail: 'an' });
+    const n = document.createElement('div');
+    n.className = 'escape-hint';
+    n.textContent = 'Testmodus aktiv';
+    document.body.appendChild(n);
+    setTimeout(() => n.remove(), 1800);
+  };
+  const leave = () => {
+    document.body.classList.remove('testmode');
+    Logger.record('testmode', { detail: 'aus' });
+  };
+
+  $('btn-test').onclick = () => {
+    if (!Logger.rows().length) { alert('Bitte zuerst die Aufgabe starten.'); return; }
+    enter();
+  };
+
+  const hold = () => { t = setTimeout(leave, 2000); };
+  const stop = () => clearTimeout(t);
+  ['mousedown', 'touchstart'].forEach(e => esc.addEventListener(e, hold));
+  ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(e => esc.addEventListener(e, stop));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('testmode')) leave();
+  });
+})();
+
+/* Aufgaben ohne Endbildschirm (etwa Verständnisfragen) beendet
+   die Testleitung, sobald die Person geantwortet hat. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const fin = $('btn-finish');
+  $('btn-start').addEventListener('click', () => { fin.hidden = false; });
+  fin.onclick = () => {
+    const a = prompt('Antwort der Testperson (optional):', '');
+    Logger.record('answer', { detail: a || '' });
+    Logger.endTask('von Testleitung beendet');
+    fin.hidden = true;
+    $('done-note').hidden = false;
+    if (document.body.classList.contains('testmode'))
+      document.body.classList.remove('testmode');
+  };
+})();
