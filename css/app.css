@@ -90,6 +90,9 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 .quick{flex:1;min-height:52px;border:1px solid var(--line);border-radius:8px;background:#fff;
   font-size:9.5px;font-family:inherit;cursor:pointer;padding:4px;line-height:1.2;color:var(--ink)}
 
+.quickrow.card-actions{margin:-4px 0 12px}
+.card-actions .quick{min-height:58px;background:var(--bg,#fff)}
+
 .list{display:flex;flex-direction:column}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
   min-height:52px;padding:9px 2px;background:none;border:none;border-bottom:1px solid var(--line);

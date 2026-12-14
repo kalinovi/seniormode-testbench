@@ -238,6 +238,10 @@ kartensperrung: {
       body: [
         { type: 'card', variant: 'credit', type_: 'Standard', number: '•••• •••• •••• 3152',
           holder: 'KEVIN A. MUSTER', brand: 'Kreditkarte' },
+        { type: 'quickrow', variant: 'card', items: [
+            { label: 'Details', icon: 'eye', target: 'kk-details' },
+            { label: 'Sperren', icon: 'lock', to: 'dialog', target: 'kk-sperren' },
+            { label: 'Zahlung', icon: 'cardpay', target: 'kk-zahlung' } ] },
         { type: 'kv', rows: [
             ['Monatslimite', 'CHF 2’000.00'],
             ['Kartensaldo', 'CHF 0.00'],
@@ -246,8 +250,7 @@ kartensperrung: {
         { type: 'list', dense: true, items: [
             { label: 'Zur Wallet hinzufügen', icon: 'cardpay', target: 'kk-wallet' },
             { label: 'PIN anzeigen', icon: 'lock', target: 'kk-pin' },
-            { label: 'Limite anpassen', icon: 'more', target: 'kk-limite' },
-            { label: 'Karte verwalten', icon: 'shield', to: 'dialog', target: 'kk-verwalten' } ] }
+            { label: 'Limite anpassen', icon: 'more', target: 'kk-limite' } ] }
       ]
     },
 
@@ -265,7 +268,7 @@ kartensperrung: {
     },
 
     dialog: {
-      title: 'Karte verwalten',
+      title: 'Karte sperren',
       body: [
         { type: 'decision',
           title: 'Karte sperren oder temporär deaktivieren?',
@@ -285,6 +288,7 @@ kartensperrung: {
         { type: 'kv', rows: [
             ['Versandadresse', 'Musterweg 5, 5722 Musterhausen'],
             ['Lieferung', '5 bis 7 Arbeitstage'] ] },
+        { type: 'hint', value: 'Sollen wir die neue Karte an eine andere Adresse senden? Aktualisieren Sie dafür Ihre Domizil- oder Versandadresse im Profil.' },
         { type: 'danger', label: 'Karte sperren und ersetzen', to: 'bestaetigen', target: 'sp-weiter' },
         { type: 'button', label: 'Abbrechen', to: 'kreditkarte', target: 'sp-abbrechen', ghost: true }
       ]

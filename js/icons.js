@@ -15,7 +15,8 @@ const Icons = (() => {
     globe:     'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18',
     shield:    'M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z',
     qr:        'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
-    lock:      'M6 11h12v9H6zM9 11V7a3 3 0 0 1 6 0v4'
+    eye: '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>',
+  lock:      'M6 11h12v9H6zM9 11V7a3 3 0 0 1 6 0v4'
   };
   const svg = (name) => {
     if (!P[name]) return '';

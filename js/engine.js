@@ -141,7 +141,7 @@ const Engine = (() => {
       }
 
       case 'quickrow': {
-        const d = el('div', 'quickrow');
+        const d = el('div', 'quickrow' + (c.variant === 'card' ? ' card-actions' : ''));
         c.items.forEach(i => {
           const b = el('button', 'quick');
           b.innerHTML = Icons.svg(i.icon) + '<span>' + i.label + '</span>';
