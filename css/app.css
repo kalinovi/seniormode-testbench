@@ -26,11 +26,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);
 .prow{display:flex;gap:8px;flex-wrap:wrap}
 .prow button{min-height:40px;padding:0 14px;border-radius:8px;font-size:13px;
   font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff}
-.p-primary{background:#2c4a6e;color:#ffffff;border:1px solid #2c4a6e;font-weight:600;
-  flex:1 1 150px;min-height:44px}
-.p-primary:hover{background:#24405f}
-.p-ghost{background:#ffffff;color:#1a1c1f;border:1px solid #d9dde2}
-.p-ghost:hover{background:#f4f5f7}
+/* Spezifität: .prow button (0,1,1) schlägt .p-primary (0,1,0).
+   Deshalb werden die Zustände hier mit gleicher Gewichtung gesetzt. */
+.prow button.p-primary,button.p-primary{background:#2c4a6e;color:#ffffff;
+  border:1px solid #2c4a6e;font-weight:600;flex:1 1 150px;min-height:44px}
+.prow button.p-primary:hover,button.p-primary:hover{background:#24405f}
+.prow button.p-ghost,button.p-ghost{background:#ffffff;color:#1a1c1f;border:1px solid #d9dde2}
+.prow button.p-ghost:hover,button.p-ghost:hover{background:#f4f5f7}
 .prow button:focus-visible,.p-test:focus-visible,.p-finish:focus-visible{
   outline:2px solid #2c4a6e;outline-offset:2px}
 .export button{flex:1;font-size:12px;padding:0 8px}
