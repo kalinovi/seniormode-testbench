@@ -46,7 +46,9 @@ const Engine = (() => {
     if (inp.dataset.required && !v) return 'Pflichtfeld';
     if (!v) return null;
     if (inp.dataset.validate === 'iban') {
-      if (!/^CH\d{19}$/i.test(clean(v))) return 'Ungültige IBAN';
+      const raw = clean(v);
+      if (raw.length < 21) return 'IBAN zu kurz';
+      if (!/^CH\d{19}$/i.test(raw)) return 'Ungültige IBAN';
     }
     if (inp.dataset.validate === 'amount') {
       const n = parseFloat(v.replace(',', '.'));
@@ -186,8 +188,17 @@ const Engine = (() => {
           inp.name = f.name;
           inp.addEventListener('focus', () => Logger.record('field_focus', { screen: cur, target: f.name }));
           inp.addEventListener('input', () => {
+            if (f.validate === 'iban') {
+              const atEnd = inp.selectionStart === inp.value.length;
+              const grouped = inp.value.replace(/\s+/g, '').toUpperCase()
+                .replace(/(.{4})/g, '$1 ').trim();
+              if (atEnd && grouped !== inp.value) {
+                inp.value = grouped;
+                inp.setSelectionRange(grouped.length, grouped.length);
+              }
+            }
             const v = inp.value;
-            if (touched[f.name] != null && v.length < touched[f.name].length)
+            if (touched[f.name] != null && clean(v).length < clean(touched[f.name]).length)
               Logger.record('field_correction', { screen: cur, target: f.name });
             touched[f.name] = v; state[f.name] = v;
           });
