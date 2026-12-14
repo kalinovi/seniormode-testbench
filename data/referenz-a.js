@@ -301,7 +301,6 @@ kartensperrung: {
           title: 'Karte endgültig sperren?',
           text: 'Die Karte kann danach nicht mehr verwendet werden. Laufende Daueraufträge und hinterlegte Zahlungen werden ungültig.',
           address: ['Kevin A. Muster', 'Musterweg 5', '5722 Musterhausen'],
-          note: 'Die Ersatzkarte wird an diese Adresse gesendet. Eine andere Adresse können Sie nur im Profil unter Persönliche Daten hinterlegen.',
           confirm: { label: 'Jetzt sperren', to: 'fertig', target: 'best-sperren' },
           cancel:  { label: 'Abbrechen', to: 'sperren', target: 'best-abbrechen' } }
       ]
