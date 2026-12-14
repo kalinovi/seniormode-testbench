@@ -114,16 +114,16 @@ ueberweisung: {
             { name: 'plz',     label: 'PLZ' },
             { name: 'ort',     label: 'Ort', required: true },
             { name: 'land',    label: 'Land', required: true, select: ['Schweiz','Deutschland','Österreich','Frankreich','Italien'] },
-            { name: 'iban',    label: 'IBAN', required: true } ] },
-        { type: 'button', label: 'Fertig', to: 'betrag', target: 'emp-fertig' }
+            { name: 'iban',    label: 'IBAN', required: true, validate: 'iban' } ] },
+        { type: 'button', label: 'Fertig', to: 'betrag', target: 'emp-fertig', validates: true }
       ]
     },
 
     betrag: {
       title: 'Betrag',
       body: [
-        { type: 'form', fields: [ { name: 'betrag', label: 'Betrag CHF', required: true, numeric: true } ] },
-        { type: 'button', label: 'Weiter', to: 'optionen', target: 'betrag-weiter' }
+        { type: 'form', fields: [ { name: 'betrag', label: 'Betrag CHF', required: true, numeric: true, validate: 'amount' } ] },
+        { type: 'button', label: 'Weiter', to: 'optionen', target: 'betrag-weiter', validates: true }
       ]
     },
 

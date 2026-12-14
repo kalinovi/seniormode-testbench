@@ -295,3 +295,10 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
   width:16px;height:16px;border-radius:50%;border:3px solid #2c4a6e;
   border-top-color:transparent;animation:esc-spin .7s linear infinite}
 @keyframes esc-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Formularfehler ----------
+   Bewusst knapp und erst nach dem Absenden, wie im Original. */
+.form-banner{background:#fdeceb;border:1px solid #e8b4b1;color:#8e2b2e;
+  border-radius:5px;padding:7px 9px;font-size:11px;margin-bottom:4px}
+.f-error{color:#a3312d;font-size:10px;margin-top:3px}
+.field input.is-error,.field select.is-error{border-color:#a3312d;background:#fffafa}

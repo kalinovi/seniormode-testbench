@@ -37,6 +37,50 @@ const Engine = (() => {
     go(prev, 'back', true);
   }
 
+  /* Prüfung erfolgt bewusst erst beim Absenden, nie während der Eingabe.
+     Genau diese Verzögerung ist der untersuchte Reibungspunkt. */
+  const clean = v => (v || '').replace(/\s+/g, '');
+
+  function checkField(inp) {
+    const v = inp.value.trim();
+    if (inp.dataset.required && !v) return 'Pflichtfeld';
+    if (!v) return null;
+    if (inp.dataset.validate === 'iban') {
+      if (!/^CH\d{19}$/i.test(clean(v))) return 'Ungültige IBAN';
+    }
+    if (inp.dataset.validate === 'amount') {
+      const n = parseFloat(v.replace(',', '.'));
+      if (isNaN(n) || n <= 0) return 'Ungültiger Betrag';
+    }
+    return null;
+  }
+
+  function validateScreen() {
+    const root = screenEl();
+    const inputs = [...root.querySelectorAll('[data-field]')];
+    let first = null, count = 0;
+    inputs.forEach(inp => {
+      const msg = checkField(inp);
+      const box = root.querySelector('[data-error-for="' + inp.dataset.field + '"]');
+      if (msg) {
+        count++;
+        if (!first) first = inp;
+        inp.classList.add('is-error');
+        if (box) { box.textContent = msg; box.hidden = false; }
+        Logger.record('validation_error', { screen: cur, target: inp.dataset.field, detail: msg });
+      } else {
+        inp.classList.remove('is-error');
+        if (box) { box.hidden = true; box.textContent = ''; }
+      }
+    });
+    const banner = root.querySelector('.form-banner');
+    if (count) {
+      if (banner) banner.hidden = false;
+      if (first) { first.focus(); first.scrollIntoView({ block: 'center' }); }
+    } else if (banner) banner.hidden = true;
+    return count === 0;
+  }
+
   function tap(target, to) {
     Logger.record('tap', { screen: cur, target: target });
     if (to) go(to, target);
@@ -124,6 +168,9 @@ const Engine = (() => {
 
       case 'form': {
         const d = el('div', 'form');
+        const bn = el('div', 'form-banner', 'Bitte überprüfen Sie Ihre Eingaben.');
+        bn.hidden = true;
+        d.appendChild(bn);
         c.fields.forEach(f => {
           const w = el('label', 'field');
           w.appendChild(el('span', 'f-label', f.label + (f.required ? ' *' : '')));
@@ -145,7 +192,14 @@ const Engine = (() => {
             touched[f.name] = v; state[f.name] = v;
           });
           inp.addEventListener('blur', () => Logger.record('field_blur', { screen: cur, target: f.name, detail: String(inp.value.length) }));
+          inp.dataset.field = f.name;
+          if (f.required) inp.dataset.required = '1';
+          if (f.validate) inp.dataset.validate = f.validate;
           w.appendChild(inp);
+          const err = el('div', 'f-error');
+          err.dataset.errorFor = f.name;
+          err.hidden = true;
+          w.appendChild(err);
           d.appendChild(w);
         });
         return d;
@@ -330,7 +384,13 @@ const Engine = (() => {
       case 'button': {
         const b = el('button', 'btn' + (c.ghost ? ' ghost' : ''));
         b.innerHTML = (c.icon ? Icons.svg(c.icon) : '') + '<span>' + (c.label || 'Weiter') + '</span>';
-        b.onclick = () => tap(c.target, c.to);
+        b.onclick = () => {
+          if (c.validates && !validateScreen()) {
+            Logger.record('tap', { screen: cur, target: c.target + '-abgewiesen' });
+            return;
+          }
+          tap(c.target, c.to);
+        };
         return b;
       }
       default: return el('div');
