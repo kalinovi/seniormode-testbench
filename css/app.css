@@ -9,7 +9,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);
-  display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+  display:grid;grid-template-columns:320px 1fr;min-height:100vh;min-height:100dvh}
+body.testmode{overscroll-behavior:none;overflow:hidden}
 @media(max-width:860px){body{grid-template-columns:1fr}}
 
 /* ---------- Panel ---------- */
@@ -181,11 +182,12 @@ body.testmode .escape{display:block}
 body.testmode .panel{display:none}
 body.testmode{grid-template-columns:1fr}
 body.testmode .task{display:none}
-body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh}
+body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-height:100dvh}
 
 /* Auf dem Telefon füllt der Prototyp den ganzen Bildschirm */
 @media(max-width:560px){
-  body.testmode .device{width:100vw;height:100vh;border-radius:0;padding:0;box-shadow:none}
+  body.testmode .device{width:100vw;height:100vh;height:100dvh;
+    border-radius:0;padding:0;box-shadow:none}
   body.testmode .screen{border-radius:0}
   body.testmode .notch{display:none}
 }

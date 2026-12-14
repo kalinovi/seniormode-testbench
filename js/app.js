@@ -69,8 +69,27 @@
   const esc = $('escape');
   let t = null;
 
+  /* Vollbild, damit Adressleiste und Systemleiste verschwinden.
+     Scheitert es (iOS, Berechtigung), läuft der Testmodus trotzdem:
+     die Klasse am body bleibt die einzige Quelle der Wahrheit. */
+  const goFullscreen = () => {
+    const el = document.documentElement;
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fn) { try { fn.call(el, { navigationUI: 'hide' }); } catch (e) {} }
+    if (screen.orientation && screen.orientation.lock) {
+      try { screen.orientation.lock('portrait'); } catch (e) {}
+    }
+  };
+  const exitFullscreen = () => {
+    const fn = document.exitFullscreen || document.webkitExitFullscreen;
+    if (fn && (document.fullscreenElement || document.webkitFullscreenElement)) {
+      try { fn.call(document); } catch (e) {}
+    }
+  };
+
   const enter = () => {
     document.body.classList.add('testmode');
+    goFullscreen();
     Logger.record('testmode', { detail: 'an' });
     const n = document.createElement('div');
     n.className = 'escape-hint';
@@ -80,6 +99,7 @@
   };
   const leave = () => {
     document.body.classList.remove('testmode');
+    exitFullscreen();
     Logger.record('testmode', { detail: 'aus' });
   };
 
