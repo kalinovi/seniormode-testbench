@@ -6,7 +6,11 @@
   $('btn-start').onclick = () => {
     const id = $('pid').value.trim() || 'P?';
     const task = $('task').value;
-    Logger.clear();
+    const offen = Logger.unsavedRows();
+    if (offen > 0 && !confirm(
+        'Es liegen ' + offen + ' noch nicht exportierte Ereignisse vor.\n\n' +
+        'OK  = behalten und neue Aufgabe anhängen\n' +
+        'Abbrechen = erst exportieren')) return;
     Logger.start(id, 'IST');
     Logger.startTask(task);
     Engine.load(REFERENZ_A[task]);
@@ -30,7 +34,7 @@
   $('btn-js').onclick = () => Logger.exportJSON();
 
   function tick() {
-    const m = Logger.metrics()[0];
+    const m = Logger.current();
     if (!m) return;
     const rows = Logger.rows();
     const last = rows[rows.length - 1];
@@ -84,10 +88,17 @@
     enter();
   };
 
-  const hold = () => { t = setTimeout(leave, 2000); };
-  const stop = () => clearTimeout(t);
-  ['mousedown', 'touchstart'].forEach(e => esc.addEventListener(e, hold));
-  ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(e => esc.addEventListener(e, stop));
+  /* Halten mit sichtbarer Rückmeldung. mouseleave bricht bewusst nicht ab,
+     sonst reicht ein Pixel Mausbewegung, um den Vorgang abzubrechen. */
+  const hold = (ev) => {
+    ev.preventDefault();
+    esc.classList.add('holding');
+    t = setTimeout(() => { esc.classList.remove('holding'); leave(); }, 1500);
+  };
+  const stop = () => { clearTimeout(t); esc.classList.remove('holding'); };
+  ['mousedown', 'touchstart'].forEach(e => esc.addEventListener(e, hold, { passive: false }));
+  ['mouseup', 'touchend', 'touchcancel'].forEach(e => esc.addEventListener(e, stop));
+  document.addEventListener('mouseup', stop);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.body.classList.contains('testmode')) leave();

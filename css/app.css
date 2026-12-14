@@ -284,3 +284,12 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh}
   border-radius:8px;font-size:13px;font-family:inherit;line-height:1.45;resize:vertical}
 .answer textarea:focus{outline:2px solid var(--ok);outline-offset:1px}
 .answer .prow button{flex:1}
+
+/* Halte-Zone sichtbar machen, solange gedrückt wird */
+.escape.holding{background:rgba(44,74,110,.14);
+  border-bottom-right-radius:58px;
+  transition:background .15s}
+.escape.holding::after{content:'';position:absolute;left:10px;top:10px;
+  width:16px;height:16px;border-radius:50%;border:3px solid #2c4a6e;
+  border-top-color:transparent;animation:esc-spin .7s linear infinite}
+@keyframes esc-spin{to{transform:rotate(360deg)}}

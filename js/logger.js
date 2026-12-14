@@ -65,9 +65,11 @@ const Logger = (() => {
      «Zeit ohne Bedienhandlung» trennt Lesezeit von Aufwand. */
   function metrics() {
     const rows = load();
-    const tasks = [...new Set(rows.map(r => r.task).filter(Boolean))];
-    return tasks.map(task => {
-      const r = rows.filter(x => x.task === task);
+    const keys = [...new Set(rows.filter(x => x.task)
+      .map(x => x.participant + '\u0000' + x.task))];
+    return keys.map(key => {
+      const [participant, task] = key.split('\u0000');
+      const r = rows.filter(x => x.participant === participant && x.task === task);
       const taps = r.filter(x => x.type === 'tap');
       const screens = [...new Set(r.map(x => x.screen).filter(Boolean))];
       const end = r.find(x => x.type === 'task_end');
@@ -82,6 +84,7 @@ const Logger = (() => {
         if (gap > 2000) idle += gap;
       }
       return {
+        participant,
         task,
         screens: screens.length,
         taps: taps.length,
@@ -95,6 +98,17 @@ const Logger = (() => {
       };
     });
   }
+
+  const current = () => {
+    if (!session || !session.task) return null;
+    return metrics().find(m => m.participant === session.participant && m.task === session.task) || null;
+  };
+
+  /* Merkt sich, ob der aktuelle Stand schon exportiert wurde.
+     Verhindert, dass eine Sitzung versehentlich überschrieben wird. */
+  const EXP = 'sm_testbench_exported';
+  const markExported = () => localStorage.setItem(EXP, String(load().length));
+  const unsavedRows = () => load().length - Number(localStorage.getItem(EXP) || 0);
 
   const csv = (rows) => {
     if (!rows.length) return '';
@@ -115,12 +129,12 @@ const Logger = (() => {
   const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 
   return {
-    start, startTask, endTask, record, metrics,
+    start, startTask, endTask, record, metrics, current, unsavedRows,
     rows: load,
-    exportEvents: () => download(`events_${stamp()}.csv`, csv(load()), 'text/csv'),
-    exportMetrics: () => download(`kennzahlen_${stamp()}.csv`, csv(metrics()), 'text/csv'),
-    exportJSON: () => download(`session_${stamp()}.json`,
-      JSON.stringify({ events: load(), metrics: metrics() }, null, 2), 'application/json'),
-    clear: () => { localStorage.removeItem(KEY); session = null; }
+    exportEvents: () => { download(`events_${stamp()}.csv`, csv(load()), 'text/csv'); markExported(); },
+    exportMetrics: () => { download(`kennzahlen_${stamp()}.csv`, csv(metrics()), 'text/csv'); markExported(); },
+    exportJSON: () => { download(`session_${stamp()}.json`,
+      JSON.stringify({ events: load(), metrics: metrics() }, null, 2), 'application/json'); markExported(); },
+    clear: () => { localStorage.removeItem(KEY); localStorage.removeItem(EXP); session = null; }
   };
 })();
