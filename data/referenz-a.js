@@ -286,8 +286,24 @@ kartensperrung: {
             ['Versandadresse', 'Musterweg 5, 5722 Musterhausen'],
             ['Lieferung', '5 bis 7 Arbeitstage'] ] },
         { type: 'hint', value: 'Sollen wir die neue Karte an eine andere Adresse senden? Aktualisieren Sie dafür Ihre Domizil- oder Versandadresse im Profil.' },
-        { type: 'danger', label: 'Karte sperren und ersetzen', to: 'fertig', target: 'sp-bestaetigen' },
+        { type: 'danger', label: 'Karte sperren und ersetzen', to: 'bestaetigen', target: 'sp-weiter' },
         { type: 'button', label: 'Abbrechen', to: 'kreditkarte', target: 'sp-abbrechen', ghost: true }
+      ]
+    },
+
+    bestaetigen: {
+      title: 'Karte sperren',
+      body: [
+        { type: 'text', value: 'Karte sperren und kostenlos eine neue erhalten', size: 15 },
+        { type: 'card', variant: 'blocked', type_: 'Standard', number: '•••• •••• •••• 3152',
+          holder: 'KEVIN A. MUSTER', brand: 'wird ersetzt' },
+        { type: 'confirm',
+          title: 'Karte endgültig sperren?',
+          text: 'Die Karte kann danach nicht mehr verwendet werden. Laufende Daueraufträge und hinterlegte Zahlungen werden ungültig.',
+          address: ['Kevin A. Muster', 'Musterweg 5', '5722 Musterhausen'],
+          note: 'Die Ersatzkarte wird an diese Adresse gesendet. Eine andere Adresse können Sie nur im Profil unter Persönliche Daten hinterlegen.',
+          confirm: { label: 'Jetzt sperren', to: 'fertig', target: 'best-sperren' },
+          cancel:  { label: 'Abbrechen', to: 'sperren', target: 'best-abbrechen' } }
       ]
     },
 

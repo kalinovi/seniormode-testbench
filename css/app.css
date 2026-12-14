@@ -302,3 +302,12 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
   border-radius:5px;padding:7px 9px;font-size:11px;margin-bottom:4px}
 .f-error{color:#a3312d;font-size:10px;margin-top:3px}
 .field input.is-error,.field select.is-error{border-color:#a3312d;background:#fffafa}
+
+/* ---------- Endgültige Bestätigung ---------- */
+.conf-addr{background:#f4f5f7;border-radius:7px;padding:9px 10px;margin-top:11px}
+.conf-addr-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.conf-addr-line{font-size:11.5px;margin-top:2px}
+.conf-note{font-size:9.5px;color:var(--muted);line-height:1.45;margin-top:9px}
+.conf-danger{width:100%;min-height:44px;margin-top:13px;border:none;border-radius:8px;
+  background:var(--warn);color:#fff;font-size:13px;font-weight:600;
+  font-family:inherit;cursor:pointer}

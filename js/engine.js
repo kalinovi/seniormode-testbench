@@ -342,6 +342,30 @@ const Engine = (() => {
         return back;
       }
 
+      /* Endgültige Bestätigung. Die Adresse wird wiederholt,
+         ist hier aber nicht änderbar, wie im Original. */
+      case 'confirm': {
+        const back = el('div', 'modal');
+        const box = el('div', 'modal-box');
+        box.appendChild(el('div', 'modal-title', c.title));
+        box.appendChild(el('div', 'dec-text', c.text));
+        if (c.address) {
+          const a = el('div', 'conf-addr');
+          a.appendChild(el('div', 'conf-addr-label', 'Versandadresse'));
+          c.address.forEach(l => a.appendChild(el('div', 'conf-addr-line', l)));
+          box.appendChild(a);
+        }
+        if (c.note) box.appendChild(el('div', 'conf-note', c.note));
+        const p = el('button', 'conf-danger', c.confirm.label);
+        p.onclick = () => { Logger.record('tap', { screen: cur, target: c.confirm.target }); go(c.confirm.to, c.confirm.target); };
+        box.appendChild(p);
+        const sec = el('button', 'dec-secondary', c.cancel.label);
+        sec.onclick = () => { Logger.record('tap', { screen: cur, target: c.cancel.target }); go(c.cancel.to, c.cancel.target, true); };
+        box.appendChild(sec);
+        back.appendChild(box);
+        return back;
+      }
+
       case 'danger': {
         const b = el('button', 'btn danger');
         b.innerHTML = '<span>' + c.label + '</span>';
