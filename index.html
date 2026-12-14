@@ -32,6 +32,16 @@
   </div>
 
   <button id="btn-finish" class="p-finish" hidden>Aufgabe beenden</button>
+
+  <div class="answer" id="answer" hidden>
+    <label for="answer-text">Antwort der Testperson, wörtlich</label>
+    <textarea id="answer-text" rows="3"
+      placeholder="z. B. «Ich glaube 15 224 Franken, oder ist das alles zusammen?»"></textarea>
+    <div class="prow">
+      <button id="btn-answer-save" class="p-primary">Antwort speichern</button>
+      <button id="btn-answer-skip" class="p-ghost">Ohne Antwort</button>
+    </div>
+  </div>
   <button id="btn-test" class="p-test">Testmodus starten</button>
   <p class="hint-small">Blendet dieses Panel aus. Zum Beenden die linke obere
   Ecke des Bildschirms zwei Sekunden gedrückt halten.</p>

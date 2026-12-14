@@ -100,13 +100,26 @@
   const $ = id => document.getElementById(id);
   const fin = $('btn-finish');
   $('btn-start').addEventListener('click', () => { fin.hidden = false; });
+  /* Zuerst den Testmodus verlassen, damit das Feld nie auf dem
+     Gerät erscheint, solange die Testperson es in der Hand hält. */
   fin.onclick = () => {
-    const a = prompt('Antwort der Testperson (optional):', '');
-    Logger.record('answer', { detail: a || '' });
-    Logger.endTask('von Testleitung beendet');
-    fin.hidden = true;
-    $('done-note').hidden = false;
     if (document.body.classList.contains('testmode'))
       document.body.classList.remove('testmode');
+    fin.hidden = true;
+    $('answer').hidden = false;
+    $('answer-text').value = '';
+    $('answer-text').focus();
   };
+
+  const close = (text) => {
+    Logger.record('answer', { detail: text });
+    Logger.endTask('von Testleitung beendet');
+    $('answer').hidden = true;
+    $('done-note').hidden = false;
+  };
+  $('btn-answer-save').onclick = () => close($('answer-text').value.trim());
+  $('btn-answer-skip').onclick = () => close('');
+  $('answer-text').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('btn-answer-save').click();
+  });
 })();
