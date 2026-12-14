@@ -69,22 +69,22 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 
 /* ---------- Bildschirm-Bausteine ---------- */
 .topbar{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;
-  border-bottom:1px solid var(--line);font-size:13px}
+  border-bottom:1px solid var(--line);font-size:15px}
 .tb-back{color:var(--accent);font-size:19px;line-height:1}
 .tb-title{font-weight:600}
 .body{flex:1;overflow-y:auto;padding:14px}
 .brand{text-align:center;font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--accent)}
-.txt{font-size:13px;line-height:1.45;margin:6px 0}
-.txt.muted{color:var(--muted);font-size:11px}
-.hint{font-size:11px;color:var(--muted);background:#f7f8fa;border-radius:8px;
+.txt{font-size:15px;line-height:1.45;margin:6px 0}
+.txt.muted{color:var(--muted);font-size:12.5px}
+.hint{font-size:13px;color:var(--muted);background:#f7f8fa;border-radius:8px;
   padding:9px 10px;margin:10px 0;line-height:1.45}
 .skeleton{display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .skeleton span{height:26px;background:#f0f1f4;border-radius:6px;display:block}
 
 .balance{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.bal-label{font-size:11px;color:var(--muted)}
-.bal-sub{font-size:10px;color:var(--muted)}
-.bal-amount{font-size:21px;font-weight:600;margin-top:5px}
+.bal-label{font-size:12.5px;color:var(--muted)}
+.bal-sub{font-size:11.5px;color:var(--muted)}
+.bal-amount{font-size:24px;font-weight:600;margin-top:5px}
 
 .quickrow{display:flex;gap:6px;margin:10px 0}
 .quick{flex:1;min-height:52px;border:1px solid var(--line);border-radius:8px;background:#fff;
@@ -96,33 +96,33 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
   font-family:inherit;cursor:pointer;text-align:left}
 .list.dense .row{min-height:44px}
 .row-main{display:flex;flex-direction:column;gap:2px}
-.row-label{font-size:13px;color:var(--ink)}
-.row-sub{font-size:11px;color:var(--muted)}
+.row-label{font-size:15px;color:var(--ink)}
+.row-sub{font-size:12.5px;color:var(--muted)}
 .row-chev{color:var(--muted);font-size:16px}
 
 .form{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:3px}
-.f-label{font-size:10px;color:var(--muted)}
+.f-label{font-size:12px;color:var(--muted)}
 .field input,.field select{min-height:34px;padding:0 8px;border:1px solid var(--line);
-  border-radius:5px;font-size:12.5px;font-family:inherit;background:#fff;width:100%}
+  border-radius:5px;font-size:15px;font-family:inherit;background:#fff;width:100%}
 .field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
 
 .toggle{display:flex;align-items:center;justify-content:space-between;
-  padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .inline{display:flex;align-items:center;justify-content:space-between;
   padding:11px 0;border-bottom:1px solid var(--line)}
-.in-label{font-size:12.5px}
-.in-val{font-size:12px;color:var(--muted)}
+.in-label{font-size:14px}
+.in-val{font-size:13.5px;color:var(--muted)}
 
 .summary{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
 .sum-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
-  border-bottom:1px solid var(--line);font-size:12.5px}
+  border-bottom:1px solid var(--line);font-size:14px}
 .sum-row:last-child{border-bottom:none}
 .sum-k{color:var(--muted)}
 .sum-v{text-align:right;word-break:break-all}
 
 .btn{width:100%;min-height:46px;margin-top:12px;border:none;border-radius:8px;
-  background:var(--accent);color:#fff;font-size:14px;font-weight:600;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:600;
   font-family:inherit;cursor:pointer}
 .btn.ghost{background:none;color:var(--accent);border:1px solid var(--line);font-weight:500}
 
@@ -133,10 +133,10 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 .modal{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;
   align-items:center;justify-content:center;padding:18px;z-index:6}
 .modal-box{background:#fff;border-radius:12px;padding:18px 16px;width:100%;position:relative}
-.modal-title{font-size:13.5px;font-weight:600;line-height:1.35;padding-right:20px}
+.modal-title{font-size:15px;font-weight:600;line-height:1.35;padding-right:20px}
 .modal-actions{display:flex;gap:10px;margin-top:14px}
 .modal-btn{flex:1;min-height:38px;border:1px solid var(--line);border-radius:7px;
-  background:#fff;font-size:12px;font-family:inherit;cursor:pointer;color:var(--accent)}
+  background:#fff;font-size:13.5px;font-family:inherit;cursor:pointer;color:var(--accent)}
 .modal-x{position:absolute;top:8px;right:8px;width:22px;height:22px;border:none;
   background:none;font-size:12px;color:var(--muted);cursor:pointer}
 
@@ -145,7 +145,7 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 
 .quick{display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:5px;color:var(--accent)}
-.quick span{font-size:9px;color:var(--muted);line-height:1.15;text-align:center}
+.quick span{font-size:10.5px;color:var(--muted);line-height:1.15;text-align:center}
 
 .row-ic{flex:none;width:30px;display:flex;align-items:center;color:var(--accent)}
 .row{gap:10px}
@@ -153,7 +153,7 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tab .ic{width:19px;height:19px}
-.tab span{font-size:8.5px;line-height:1}
+.tab span{font-size:10px;line-height:1}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:8px}
 .btn .ic{width:18px;height:18px}
@@ -161,12 +161,12 @@ body.testmode{overscroll-behavior:none;overflow:hidden}
 /* ---------- Werbekarte auf der Startseite ---------- */
 .promo{position:relative;background:linear-gradient(100deg,#243b5c,#3c5c87);
   color:#fff;border-radius:10px;padding:13px 14px 14px;margin:12px 0}
-.promo-tag{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+.promo-tag{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
   background:rgba(255,255,255,.22);display:inline-block;padding:2px 6px;border-radius:3px}
-.promo-title{font-size:14px;font-weight:600;margin-top:7px}
-.promo-text{font-size:10.5px;line-height:1.4;opacity:.9;margin-top:4px;padding-right:14px}
+.promo-title{font-size:15.5px;font-weight:600;margin-top:7px}
+.promo-text{font-size:12px;line-height:1.4;opacity:.9;margin-top:4px;padding-right:14px}
 .promo-cta{margin-top:10px;background:#fff;color:#243b5c;border:none;border-radius:6px;
-  padding:7px 12px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer}
+  padding:7px 12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer}
 .promo-x{position:absolute;top:7px;right:7px;width:18px;height:18px;border:none;
   background:none;color:rgba(255,255,255,.8);font-size:10px;cursor:pointer;padding:0}
 
@@ -201,16 +201,16 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
 .bankcard.credit{background:linear-gradient(125deg,#3a3f47,#5a626d)}
 .bankcard.debit{background:linear-gradient(125deg,#22364f,#33506f)}
 .bankcard.blocked{background:linear-gradient(125deg,#4a4a4a,#6b6b6b);opacity:.75}
-.bc-type{font-size:11px;opacity:.85}
-.bc-num{font-size:15px;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.bc-type{font-size:12.5px;opacity:.85}
+.bc-num{font-size:17px;letter-spacing:.09em;font-variant-numeric:tabular-nums}
 .bc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.bc-name{font-size:9.5px;letter-spacing:.06em}
-.bc-brand{font-size:9.5px;opacity:.8}
+.bc-name{font-size:11px;letter-spacing:.06em}
+.bc-brand{font-size:11px;opacity:.8}
 
 /* ---------- Schlüssel-Wert-Liste ---------- */
 .kv{border-top:1px solid var(--line);margin-top:4px}
 .kv-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;
-  border-bottom:1px solid var(--line);font-size:12px}
+  border-bottom:1px solid var(--line);font-size:13.5px}
 .kv-k{color:var(--muted)}
 .kv-v{text-align:right}
 
@@ -218,30 +218,30 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
    Belastung und Gutschrift identisch gesetzt, nur das Minuszeichen
    unterscheidet sie. Bewusst so, das ist der Befund. */
 .tx{margin-top:8px}
-.tx-group{font-size:10px;color:var(--muted);padding:10px 0 4px;
+.tx-group{font-size:11.5px;color:var(--muted);padding:10px 0 4px;
   border-bottom:1px solid var(--line)}
 .tx-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;
   border-bottom:1px solid var(--line)}
 .tx-left{min-width:0;flex:1}
-.tx-name{font-size:11.5px;text-transform:uppercase;white-space:nowrap;
+.tx-name{font-size:13.5px;text-transform:uppercase;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
-.tx-ref,.tx-date{font-size:8.5px;color:var(--muted);white-space:nowrap;
+.tx-ref,.tx-date{font-size:10.5px;color:var(--muted);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .tx-right{text-align:right;flex:none}
-.tx-amount{font-size:11.5px;font-variant-numeric:tabular-nums}
-.tx-run{font-size:8.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tx-amount{font-size:13.5px;font-variant-numeric:tabular-nums}
+.tx-run{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* ---------- Entscheidungsdialog ---------- */
 .dec-icon{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);
   color:var(--accent);display:flex;align-items:center;justify-content:center;
   font-size:17px;font-weight:700;font-style:italic;margin:0 auto 10px}
 .modal-box .modal-title{text-align:center;padding-right:0}
-.dec-text{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:9px;text-align:center}
+.dec-text{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:9px;text-align:center}
 .dec-primary{width:100%;min-height:44px;margin-top:14px;border:none;border-radius:8px;
-  background:var(--accent);color:#fff;font-size:13px;font-weight:600;
+  background:var(--accent);color:#fff;font-size:15px;font-weight:600;
   font-family:inherit;cursor:pointer}
 .dec-secondary{width:100%;min-height:38px;margin-top:8px;border:none;background:none;
-  color:var(--accent);font-size:12.5px;font-family:inherit;cursor:pointer;text-decoration:underline}
+  color:var(--accent);font-size:14px;font-family:inherit;cursor:pointer;text-decoration:underline}
 
 .btn.danger{background:var(--warn)}
 
@@ -255,28 +255,28 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
 /* ---------- Kacheln auf der Startseite ---------- */
 .mod{border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin:10px 0;cursor:pointer}
 .mod-head{display:flex;justify-content:space-between;align-items:center}
-.mod-title{font-size:11.5px;color:var(--muted)}
+.mod-title{font-size:13px;color:var(--muted)}
 .mod-chev{color:var(--muted);font-size:15px}
-.mod-amount{font-size:17px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
-.mod-compare{font-size:9.5px;color:var(--muted);margin-top:2px}
+.mod-amount{font-size:19px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.mod-compare{font-size:11px;color:var(--muted);margin-top:2px}
 
 .chart{display:flex;align-items:flex-end;gap:7px;height:60px;margin-top:9px}
 .chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:flex-end}
 .chart-bar{width:100%;background:#dfe4ea;border-radius:2px 2px 0 0}
 .chart-bar.now{background:var(--accent)}
-.chart-lbl{font-size:8px;color:var(--muted)}
+.chart-lbl{font-size:9.5px;color:var(--muted)}
 
 .subs{margin-top:9px;border-top:1px solid var(--line)}
 .sub-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .sub-row:last-child{border-bottom:none}
 .sub-logo{width:22px;height:22px;border-radius:5px;flex:none;color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
 .sub-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.sub-name{font-size:11.5px}
-.sub-cycle{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub-amount{font-size:11.5px;font-variant-numeric:tabular-nums;flex:none}
+.sub-name{font-size:13px}
+.sub-cycle{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-amount{font-size:13px;font-variant-numeric:tabular-nums;flex:none}
 
-.row-right{font-size:11.5px;font-variant-numeric:tabular-nums;flex:none;text-align:right}
+.row-right{font-size:13.5px;font-variant-numeric:tabular-nums;flex:none;text-align:right}
 
 /* ---------- Antwortfeld ---------- */
 .answer{border:1px solid var(--ok);border-radius:10px;padding:12px;
@@ -299,15 +299,15 @@ body.testmode .stage{padding:0;justify-content:flex-start;min-height:100vh;min-h
 /* ---------- Formularfehler ----------
    Bewusst knapp und erst nach dem Absenden, wie im Original. */
 .form-banner{background:#fdeceb;border:1px solid #e8b4b1;color:#8e2b2e;
-  border-radius:5px;padding:7px 9px;font-size:11px;margin-bottom:4px}
-.f-error{color:#a3312d;font-size:10px;margin-top:3px}
+  border-radius:5px;padding:7px 9px;font-size:12.5px;margin-bottom:4px}
+.f-error{color:#a3312d;font-size:12px;margin-top:3px}
 .field input.is-error,.field select.is-error{border-color:#a3312d;background:#fffafa}
 
 /* ---------- Endgültige Bestätigung ---------- */
 .conf-addr{background:#f4f5f7;border-radius:7px;padding:9px 10px;margin-top:11px}
-.conf-addr-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.conf-addr-line{font-size:11.5px;margin-top:2px}
-.conf-note{font-size:9.5px;color:var(--muted);line-height:1.45;margin-top:9px}
+.conf-addr-label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.conf-addr-line{font-size:13px;margin-top:2px}
+.conf-note{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:9px}
 .conf-danger{width:100%;min-height:44px;margin-top:13px;border:none;border-radius:8px;
-  background:var(--warn);color:#fff;font-size:13px;font-weight:600;
+  background:var(--warn);color:#fff;font-size:15px;font-weight:600;
   font-family:inherit;cursor:pointer}

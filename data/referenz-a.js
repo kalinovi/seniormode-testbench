@@ -285,7 +285,6 @@ kartensperrung: {
         { type: 'kv', rows: [
             ['Versandadresse', 'Musterweg 5, 5722 Musterhausen'],
             ['Lieferung', '5 bis 7 Arbeitstage'] ] },
-        { type: 'hint', value: 'Sollen wir die neue Karte an eine andere Adresse senden? Aktualisieren Sie dafür Ihre Domizil- oder Versandadresse im Profil.' },
         { type: 'danger', label: 'Karte sperren und ersetzen', to: 'bestaetigen', target: 'sp-weiter' },
         { type: 'button', label: 'Abbrechen', to: 'kreditkarte', target: 'sp-abbrechen', ghost: true }
       ]
